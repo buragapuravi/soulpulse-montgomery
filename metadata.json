@@ -1,0 +1,7 @@
+{
+  "name": "SoulPulse Montgomery",
+  "description": "Comparing official Montgomery crime statistics with real public perception — powered by City Open Data + Bright Data — while matching neighborhoods to your personal Civic Soul.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
