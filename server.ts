@@ -52,9 +52,12 @@ async function startServer() {
   app.post("/api/scrape", async (req, res) => {
     const { lat, lng, name } = req.body;
     
-    console.log(`Using AI Search Grounding + Bright Data for: ${name || 'Area'} (${lat}, ${lng})`);
+    const safeLat = typeof lat === 'number' && !isNaN(lat) ? lat : 0;
+    const safeLng = typeof lng === 'number' && !isNaN(lng) ? lng : 0;
+    
+    console.log(`Using AI Search Grounding + Bright Data for: ${name || 'Area'} (${safeLat}, ${safeLng})`);
     return res.json({
-      locationName: name || `Civic Area (${lat.toFixed(3)}, ${lng.toFixed(3)})`,
+      locationName: name || `Civic Area (${safeLat.toFixed(3)}, ${safeLng.toFixed(3)})`,
       rawText: `Real-time pulse analysis powered by Bright Data Web Scraper API and Gemini Google Search Grounding. This integration provides a comprehensive comparison between official Montgomery crime statistics and public perception sourced from local news and community forums.`
     });
   });
